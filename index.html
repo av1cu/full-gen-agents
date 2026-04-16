@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>Full Gen Agents — AI Агенты нового поколения</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: radial-gradient(circle at 20% 20%, #0a0f1e, #03050a);
+        color: #eef2fb;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        padding: 24px 0;
+        border-bottom: 1px solid rgba(100, 150, 255, 0.1);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(3, 5, 10, 0.7);
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        background: linear-gradient(135deg, #3b82f6, #a855f7);
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+      }
+
+      .logo-text {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.5px;
+      }
+      .logo-text span {
+        color: #94a3b8;
+        font-weight: 400;
+      }
+
+      .badge {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 8px 16px;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+        color: #a0aec0;
+      }
+      .badge i {
+        margin-right: 6px;
+        color: #3b82f6;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 8vw, 64px);
+        font-weight: 700;
+        line-height: 1.1;
+        background: linear-gradient(to right, #fff, #a0c0ff, #c084fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 24px;
+      }
+      .hero-sub {
+        font-size: 20px;
+        color: #9ca3af;
+        max-width: 700px;
+        margin: 0 auto 50px;
+      }
+
+      /* Agent Grid */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin: 40px 0 80px;
+      }
+
+      .agent-card {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(75, 130, 255, 0.15);
+        border-radius: 32px;
+        padding: 36px 32px;
+        transition: all 0.3s ease;
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .agent-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(100, 150, 255, 0.4);
+        box-shadow: 0 30px 50px -10px rgba(0, 100, 255, 0.2);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .card-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+      }
+      .doc-icon {
+        background: linear-gradient(145deg, #1e3a8a, #3b82f6);
+        box-shadow: 0 10px 20px -5px #1e3a8a80;
+      }
+      .api-icon {
+        background: linear-gradient(145deg, #4c1d95, #8b5cf6);
+        box-shadow: 0 10px 20px -5px #6d28d980;
+      }
+
+      .card-header h2 {
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+      .card-header p {
+        color: #94a3b8;
+        font-size: 16px;
+        font-weight: 400;
+      }
+
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0;
+      }
+      .tech-tag {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-family: 'SF Mono', 'Menlo', monospace;
+        color: #b0c4ff;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .feature-list {
+        list-style: none;
+        margin: 20px 0 30px;
+        flex: 1;
+      }
+      .feature-list li {
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+      }
+      .feature-list li i {
+        color: #3b82f6;
+        width: 20px;
+        font-size: 16px;
+      }
+      .model-highlight {
+        background: rgba(59, 130, 246, 0.1);
+        padding: 12px 16px;
+        border-radius: 20px;
+        margin: 20px 0;
+        border-left: 4px solid #3b82f6;
+        font-size: 15px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: white;
+        color: #0a0f1e;
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: 60px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: all 0.2s;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        margin-top: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn i {
+        margin-left: 8px;
+        transition: transform 0.2s;
+      }
+      .btn:hover i {
+        transform: translateX(5px);
+      }
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #3b82f6;
+        box-shadow: 0 10px 25px #1e3a8a;
+      }
+      .btn-outline {
+        background: transparent;
+        color: white;
+        border: 1px solid #334155;
+      }
+      .btn-outline:hover {
+        background: #1e293b;
+        border-color: #475569;
+      }
+
+      .code-snippet {
+        background: #0b1120;
+        border-radius: 16px;
+        padding: 16px;
+        font-family: 'SF Mono', 'Menlo', monospace;
+        font-size: 13px;
+        color: #a5d8ff;
+        border: 1px solid #1e293b;
+        margin: 24px 0 10px;
+        overflow-x: auto;
+      }
+
+      .footer {
+        margin-top: 60px;
+        padding: 30px 0;
+        text-align: center;
+        border-top: 1px solid #1e293b;
+        color: #64748b;
+      }
+
+      .separator-or {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .agent-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .hero h1 {
+          font-size: 44px;
+        }
+      }
+
+      @media (max-width: 500px) {
+        .header-content {
+          flex-direction: column;
+          align-items: start;
+        }
+        .card-header {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+
+      /* Link wrapper */
+      .agent-link-wrapper {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text">Full Gen <span>Agents</span></div>
+        </div>
+        <div class="badge">
+          <i class="fas fa-robot"></i> Два агента — единая экосистема
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Автономные AI‑агенты<br />для кода и документов</h1>
+        <div class="hero-sub">
+          Open-source модели • Локальное развертывание • Tool calling нового
+          поколения
+        </div>
+      </section>
+
+      <div class="agent-grid">
+        <!-- Карточка 2: FastAPI Expert Agent -->
+        <a href="#" class="agent-link-wrapper" id="api-agent-link">
+          <div class="agent-card">
+            <div class="card-header">
+              <div class="card-icon api-icon">
+                <i class="fas fa-code"></i>
+              </div>
+              <div>
+                <h2>FastAPI Expert</h2>
+                <p>Генерация, аудит, оптимизация</p>
+              </div>
+            </div>
+
+            <div class="tech-stack">
+              <span class="tech-tag">Qwen2.5-72B</span>
+              <span class="tech-tag">Pydantic V2</span>
+              <span class="tech-tag">SQLAlchemy</span>
+              <span class="tech-tag">pytest</span>
+              <span class="tech-tag">HuggingFace</span>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-check-circle"></i> Генерация production-ready
+                эндпоинтов
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Ревью кода, поиск багов и
+                уязвимостей
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Генерация pytest тестов с
+                моками
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Оптимизация SQLAlchemy
+                запросов (N+1, индексы)
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Аудит безопасности (rate
+                limit, CORS, JWT)
+              </li>
+            </ul>
+
+            <div class="model-highlight">
+              <i class="fas fa-microchip"></i>
+              <strong>Модель:</strong> Qwen/Qwen2.5-72B-Instruct<br />
+              <small style="opacity: 0.7"
+                >рекомендуемые: Llama-3.1-70B, Mistral-7B</small
+              >
+            </div>
+
+            <div class="code-snippet">
+              <i
+                class="fas fa-terminal"
+                style="margin-right: 8px; opacity: 0.6"
+              ></i>
+              POST /chat → generate_endpoint, review_code, optimize_query
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: auto">
+              <span class="btn btn-primary">
+                Открыть агента <i class="fas fa-arrow-right"></i>
+              </span>
+              <!-- <span class="btn btn-outline"> Документация </span> -->
+            </div>
+          </div>
+        </a>
+        <!-- Карточка 1: Document Expert Agent -->
+        <a href="#" class="agent-link-wrapper" id="doc-agent-link">
+          <div class="agent-card">
+            <div class="card-header">
+              <div class="card-icon doc-icon">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <div>
+                <h2>Document Expert</h2>
+                <p>Генерация, анализ, суммаризация</p>
+              </div>
+            </div>
+
+            <div class="tech-stack">
+              <span class="tech-tag">Qwen2.5-72B</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">python-docx</span>
+              <span class="tech-tag">PyMuPDF</span>
+              <span class="tech-tag">reportlab</span>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-check-circle"></i> Создание Word, Excel,
+                PowerPoint, PDF
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Извлечение текста и
+                метаданных из DOCX/PPTX/PDF
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Объединение презентаций и
+                конвертация в PDF
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Интеллектуальная
+                суммаризация документов
+              </li>
+            </ul>
+
+            <div class="model-highlight">
+              <i class="fas fa-microchip"></i>
+              <strong>Модель:</strong> Qwen/Qwen2.5-72B-Instruct<br />
+              <small style="opacity: 0.7"
+                >или любая с поддержкой tool calling</small
+              >
+            </div>
+
+            <div class="code-snippet">
+              <i
+                class="fas fa-terminal"
+                style="margin-right: 8px; opacity: 0.6"
+              ></i>
+              POST /chat → {"response": "...", "files": [{"file_base64":
+              "..."}]}
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: auto">
+              <span class="btn btn-primary">
+                Открыть агента <i class="fas fa-arrow-right"></i>
+              </span>
+              <!-- <span class="btn btn-outline"> Документация </span> -->
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Общий блок возможностей -->
+      <div
+        style="
+          background: rgba(30, 41, 59, 0.4);
+          border-radius: 48px;
+          padding: 40px;
+          margin: 40px 0;
+          border: 1px solid #1e293b;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+          "
+        >
+          <div style="max-width: 600px">
+            <h3 style="font-size: 24px; margin-bottom: 16px">
+              <i
+                class="fas fa-cubes"
+                style="margin-right: 10px; color: #3b82f6"
+              ></i>
+              Единая инфраструктура
+            </h3>
+            <p style="color: #cbd5e1; font-size: 18px">
+              Оба агента работают на базе HuggingFace Inference API, используют
+              одинаковый подход к tool calling и легко интегрируются в ваш
+              проект.
+            </p>
+          </div>
+          <div style="display: flex; gap: 30px">
+            <div>
+              <div style="font-size: 36px; font-weight: 700">2</div>
+              <div style="color: #94a3b8">агента</div>
+            </div>
+            <div>
+              <div style="font-size: 36px; font-weight: 700">13+</div>
+              <div style="color: #94a3b8">инструментов</div>
+            </div>
+            <div>
+              <div style="font-size: 36px; font-weight: 700">∞</div>
+              <div style="color: #94a3b8">моделей</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <!-- <p>© 2026 Full Gen Agents • Open-source проект • <a href="#" style="color: #60a5fa; text-decoration: none;">GitHub</a> • <a href="#" style="color: #60a5fa; text-decoration: none;">Документация</a></p> -->
+        <p style="margin-top: 16px; font-size: 14px; opacity: 0.7">
+          Yerkezhan Tleukulova
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Конфигурация ссылок на агентов (замените на реальные URL после деплоя)
+        const DOC_AGENT_URL = 'https://gendoc-two.vercel.app/'; // или "https://your-domain.com/doc-agent"
+        const API_AGENT_URL = 'https://genpy-pink.vercel.app/'; // или "https://your-domain.com/api-agent"
+
+        const docLink = document.getElementById('doc-agent-link');
+        const apiLink = document.getElementById('api-agent-link');
+
+        if (docLink) docLink.href = DOC_AGENT_URL;
+        if (apiLink) apiLink.href = API_AGENT_URL;
+
+        // Небольшая анимация при загрузке
+        console.log('🚀 Full Gen Agents — два агента, одна платформа');
+      })();
+    </script>
+
+    <!-- Встроенная документация для демонстрации — на реальном сайте можно заменить ссылки на реальные -->
+  </body>
+</html>
